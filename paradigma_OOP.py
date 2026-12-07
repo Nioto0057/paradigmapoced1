@@ -20,7 +20,7 @@ class NumarComplex:
     def im(self):
         return self.__b
 
- def modul(self):
+    def modul(self):
         """|z| = sqrt(a^2 + b^2)."""
         return math.sqrt(self.__a ** 2 + self.__b ** 2)
 
@@ -55,3 +55,27 @@ class NumarComplex:
 
     def __repr__(self):
         return f"NumarComplex({self.__a:g}, {self.__b:g})"
+
+
+def main():
+    z1 = NumarComplex(3, 4)
+    z2 = NumarComplex(1, -2)
+
+    print("z1 =", z1)
+    print("z2 =", z2)
+    print("|z1| =", z1.modul())
+    print("conj(z1) =", z1.conjugat())
+    print("z1 + z2 =", z1.aduna(z2), "| cu operator:", z1 + z2)
+    print("z1 * z2 =", z1.inmulteste(z2), "| cu operator:", z1 * z2)
+
+    # operatiile nu modifica obiectele initiale
+    assert str(z1) == "3 + 4i" and str(z2) == "1 - 2i"
+    assert z1.modul() == 5.0
+    assert z1.conjugat() == NumarComplex(3, -4)
+    assert z1 + z2 == NumarComplex(4, 2)
+    assert z1 * z2 == NumarComplex(11, -2)  # (3+4i)(1-2i) = 3-6i+4i+8 = 11-2i
+    print("Toate testele au trecut.")
+
+
+if __name__ == "__main__":
+    main()
